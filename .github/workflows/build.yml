@@ -1,0 +1,45 @@
+name: Build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  macos:
+    name: macOS build and tests
+    runs-on: macos-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Show toolchain
+        run: swift --version
+
+      - name: Test the Markdown parser
+        run: |
+          set -o pipefail
+          swift test 2>&1 | tee test.log
+
+      - name: Build the app bundle
+        run: |
+          set -o pipefail
+          make app 2>&1 | tee build.log
+
+      - name: Validate the app bundle
+        run: |
+          plutil -lint build/ReadMarkd.app/Contents/Info.plist
+          test -x build/ReadMarkd.app/Contents/MacOS/ReadMarkd
+
+      - name: Annotate compiler errors
+        if: failure()
+        run: python3 scripts/ci-annotations.py test.log build.log
+
+      - name: Upload the app bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: ReadMarkd.app
+          path: build/ReadMarkd.app
