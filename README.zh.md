@@ -13,6 +13,18 @@ ReadMarkd 只做阅读器：文档以只读方式打开，用原生文本渲染�
 - 工具栏调整字号（`⌘-` / `⌘=`），退出后仍会记住。
 - 跟随系统深浅色外观。
 - 只读：`DocumentGroup(viewing:)` 不提供编辑和保存。
+- 原生标签页：用 `⌘O` 继续打开文件，新文档会作为 macOS 窗口标签页加入当前窗口。点击标签、`Control-Tab` / `Control-Shift-Tab` 或窗口菜单都能切换。
+
+## 标签页
+
+ReadMarkd 直接使用 AppKit 原生文档标签页，而不是自己画一个 tab bar。应用启动时打开标签页开关：
+
+```swift
+NSWindow.allowsAutomaticWindowTabbing = true
+UserDefaults.standard.set("always", forKey: "AppleWindowTabbingMode")
+```
+
+第二行是应用级设置，因此即使系统「打开文稿时首选标签页」设为「永不」或「仅全屏」，文稿也会以标签页打开。每个标签页本身仍是一个正常的文稿窗口，窗口恢复、关闭按钮、窗口菜单、把标签拖到另一个窗口等系统行为都保留。
 
 ## 为什么轻
 

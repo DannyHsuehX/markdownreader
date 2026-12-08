@@ -2,6 +2,8 @@ import SwiftUI
 
 @main
 struct ReadMarkdApp: App {
+    @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
+
     var body: some Scene {
         DocumentGroup(viewing: MarkdownDocument.self) { configuration in
             ReaderView(document: configuration.document)

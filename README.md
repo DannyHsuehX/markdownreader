@@ -13,6 +13,18 @@ ReadMarkd is deliberately a reader: it opens documents as read-only, renders the
 - Text size controls in the toolbar (`⌘-` / `⌘=`), remembered across launches.
 - Follows the system appearance; no custom theming layer.
 - Read-only: the viewer document group does not expose editing or saving.
+- Native tabs: open as many files as you like with `⌘O`; each document joins the current window as a macOS window tab. Switch by clicking a tab, `Control-Tab` / `Control-Shift-Tab`, or the Window menu.
+
+## Tabs
+
+ReadMarkd uses AppKit's native document tabs rather than a hand-built tab bar. The app opts into tabbing at launch:
+
+```swift
+NSWindow.allowsAutomaticWindowTabbing = true
+UserDefaults.standard.set("always", forKey: "AppleWindowTabbingMode")
+```
+
+The second line is app-scoped, so documents open as tabs even when the system-wide "Prefer tabs when opening documents" setting is "Never" or "In Full Screen". Each tab is a normal document window, so window restoration, the tab close button, the Window menu, and dragging tabs between windows all keep working.
 
 ## Why it stays light
 
