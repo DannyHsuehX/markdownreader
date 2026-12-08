@@ -1,0 +1,37 @@
+name: Feature request
+description: Suggest a focused improvement that fits a lightweight Markdown reader.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ReadMarkd is intentionally small and native. Requests that avoid web views, network access, background services, and editing are the easiest to consider.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem are you trying to solve?
+      description: Describe the reading workflow that is currently awkward or impossible.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: What should ReadMarkd do, and where should it appear?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Existing apps or workarounds you have tried.
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope
+      options:
+        - label: This keeps ReadMarkd a read-only, native reader without network access or background services.
+          required: true
+        - label: I searched existing issues and did not find a duplicate.
+          required: true

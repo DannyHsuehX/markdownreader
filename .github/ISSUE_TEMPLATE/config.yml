@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: ReadMarkd documentation
+    url: https://github.com/DannyHsuehX/markdownreader#readme
+    about: Installation, usage, project layout, and known limitations.
+  - name: Security reports
+    url: https://github.com/DannyHsuehX/markdownreader/security
+    about: Report vulnerabilities privately instead of opening a public issue.

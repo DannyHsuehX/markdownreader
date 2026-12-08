@@ -1,65 +1,85 @@
 # ReadMarkd
 
+[![Build](https://github.com/DannyHsuehX/markdownreader/actions/workflows/build.yml/badge.svg)](https://github.com/DannyHsuehX/markdownreader/actions/workflows/build.yml)
+[![Release](https://img.shields.io/github/v/release/DannyHsuehX/markdownreader?display_name=tag)](https://github.com/DannyHsuehX/markdownreader/releases/latest)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Platform](https://img.shields.io/badge/platform-macOS%2014%2B-lightgrey.svg)](#requirements)
+
+English | [中文](README.zh.md)
+
 A small, native macOS Markdown reader built with SwiftUI. Open a file and read it — no Electron, no embedded browser, no helper processes, no network.
 
-ReadMarkd is deliberately a reader: it opens documents as read-only, renders them with native text, and keeps the whole app to one process.
+ReadMarkd is deliberately a reader: documents open read-only, render with native text, and the whole app stays in one process.
 
-## Features
+## Status
 
-- Document-based: opens `.md`, `.markdown`, `.txt`, and related files from Finder, Open Recent, or the Open dialog.
-- Native rendering: SwiftUI `Text` with `AttributedString` inline styling. No `WKWebView`, so no WebKit content process.
-- Outline sidebar: headings are extracted during parsing; selecting one scrolls the reader to it.
-- Markdown subset that matters for READMEs: ATX and Setext headings, paragraphs, emphasis, inline code, links, fenced code blocks, block quotes, ordered and unordered lists, task list checkboxes, thematic breaks, and pipe tables.
-- Text size controls in the toolbar (`⌘-` / `⌘=`), remembered across launches.
-- Follows the system appearance; no custom theming layer.
-- Read-only: the viewer document group does not expose editing or saving.
-- Native tabs: open as many files as you like with `⌘O`; each document joins the current window as a macOS window tab. Switch by clicking a tab, `Control-Tab` / `Control-Shift-Tab`, or the Window menu.
+ReadMarkd is a personal project, maintained in spare time. Bug reports and focused pull requests are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md) before sending a change.
 
-## Tabs
+## Install
 
-ReadMarkd uses AppKit's native document tabs rather than a hand-built tab bar. The app opts into tabbing at launch:
+### Download
 
-```swift
-NSWindow.allowsAutomaticWindowTabbing = true
-UserDefaults.standard.set("always", forKey: "AppleWindowTabbingMode")
-```
+Download `ReadMarkd.app.zip` from the [latest release](https://github.com/DannyHsuehX/markdownreader/releases/latest), unzip it, and move `ReadMarkd.app` to `/Applications`.
 
-The second line is app-scoped, so documents open as tabs even when the system-wide "Prefer tabs when opening documents" setting is "Never" or "In Full Screen". Each tab is a normal document window, so window restoration, the tab close button, the Window menu, and dragging tabs between windows all keep working.
-
-## Why it stays light
-
-- **One process.** The app does not spawn XPC services, WebKit content processes, updaters, or analytics helpers.
-- **Parse once.** The Markdown is decoded and parsed into blocks and `AttributedString` runs when the document opens. Resizing the window or changing text size never re-parses the file.
-- **Lazy layout.** Blocks are rendered in a `LazyVStack`, so only visible text is laid out.
-- **No network.** There are no networking entitlements and no requests at runtime.
-- **No timers.** Idle CPU is effectively zero.
-
-Memory use tracks the size of the opened document, not a browser engine.
-
-## Build
-
-Requirements: macOS 14 or later, Xcode 15+ (or Command Line Tools with Swift 5.9+).
-
-```sh
-make app          # compiles release and assembles build/ReadMarkd.app
-open build/ReadMarkd.app
-```
-
-Run the parser tests with:
-
-```sh
-make test
-```
-
-To install, copy `build/ReadMarkd.app` to `/Applications`. The bundle is ad-hoc signed; a build downloaded from CI needs a right-click → Open the first time, or:
+The app is ad-hoc signed, not notarized. On first launch, right-click the app and choose **Open**, or remove the quarantine flag:
 
 ```sh
 xattr -dr com.apple.quarantine ReadMarkd.app
 ```
 
-Every push builds the app on a macOS runner and uploads `ReadMarkd.app` as a workflow artifact.
+### Build from source
 
-## How it is put together
+Requirements: macOS 14 or later, Xcode 15+ or Command Line Tools with Swift 5.9+.
+
+```sh
+make app
+open build/ReadMarkd.app
+```
+
+`make app` compiles a release build and assembles `build/ReadMarkd.app`. Run the tests with `make test`.
+
+## Usage
+
+- Open `.md`, `.markdown`, `.txt`, and related files from Finder, **File > Open** (`⌘O`), or **Open Recent**.
+- Open another file while one is already open and it joins the window as a native macOS tab. Switch with the tab bar, `Control-Tab` / `Control-Shift-Tab`, or the Window menu.
+- The outline sidebar lists headings; select one to scroll to it. Hide the sidebar from the toolbar when you want a wider reading column.
+- Use `⌘-` and `⌘=` to change text size. The setting is remembered between launches.
+- Links open in the default browser. ReadMarkd does not edit or save documents.
+
+## Features
+
+- Native rendering: SwiftUI `Text` with `AttributedString` inline styling. No `WKWebView`, so no WebKit content process.
+- Markdown subset for READMEs and notes: ATX and Setext headings, paragraphs, emphasis, inline code, links, fenced code blocks, block quotes, ordered and unordered lists, task list checkboxes, thematic breaks, and pipe tables.
+- Outline navigation, native document tabs, system light/dark appearance, and persistent text size.
+- Read-only document group: no editing, saving, or accidental writes.
+
+## Why it stays light
+
+- **Single app process.** ReadMarkd bundles no helpers, WebKit content process, updater, or analytics daemon. The system file picker is provided by macOS, as in any AppKit app.
+- **Parse once.** The Markdown is decoded and parsed into blocks and `AttributedString` runs when the document opens. Resizing the window or changing text size never re-parses the file.
+- **Lazy layout.** Blocks are rendered in a `LazyVStack`, so only visible text is laid out.
+- **No network.** There is no network code, telemetry, or third-party SDK in the app.
+- **No timers.** Idle CPU is effectively zero.
+
+Memory use tracks the size of the opened document, not a browser engine.
+
+## Requirements
+
+- macOS 14 Sonoma or later
+- Apple Silicon or Intel Mac
+- To build: Xcode 15+ or Command Line Tools with Swift 5.9+
+
+## Build and test
+
+```sh
+make app          # release build + build/ReadMarkd.app
+make test         # parser tests
+make clean        # remove build products
+```
+
+Every push runs `swift test`, builds the app bundle on a macOS runner, validates the bundle, and uploads `ReadMarkd.app` as a workflow artifact. Tags matching `v*` also publish a GitHub release with `ReadMarkd.app.zip`.
+
+## Project layout
 
 ```
 Sources/
@@ -73,7 +93,9 @@ scripts/
   build-app.sh          swift build + .app assembly
 ```
 
-The document model is a `ReferenceFileDocument` — the read-only protocol family SwiftUI provides for reference-type documents. (There is no `ReadableDocument` protocol in SwiftUI; `DocumentGroup(viewing:)` uses `ReferenceFileDocumentConfiguration`.) `MarkdownDocument` decodes the file, parses it once, and stores the resulting blocks. The scene is:
+## How it works
+
+The document model is a `ReferenceFileDocument`. `MarkdownDocument` decodes the file, parses it once, and stores the resulting blocks and outline. The scene is:
 
 ```swift
 DocumentGroup(viewing: MarkdownDocument.self) { configuration in
@@ -81,7 +103,7 @@ DocumentGroup(viewing: MarkdownDocument.self) { configuration in
 }
 ```
 
-`DocumentGroup(viewing:)` gives the app the native Open dialog, recent documents, and document windows without any editing UI. The parser lives in `ReadMarkdCore` so it can be tested without launching the app.
+`DocumentGroup(viewing:)` provides the native Open dialog, recent documents, document windows, and read-only semantics without an editing UI. Inline Markdown is parsed into `AttributedString`; block-level Markdown is handled by the parser in `ReadMarkdCore`, which has no SwiftUI dependency and is covered by tests.
 
 ## Limits
 
@@ -93,6 +115,22 @@ ReadMarkd is a reading tool, not a full Markdown implementation:
 - Footnotes, definition lists, and other CommonMark extensions are not supported.
 - Links open in the default browser; relative links are resolved by the system.
 
+## Privacy
+
+ReadMarkd has no network code, telemetry, or third-party SDKs. It stores the text size and tabbing preference in the app's preferences; macOS also maintains document recents and window restoration state. Links you click open in your default browser, so the network request is made by the browser, not by ReadMarkd.
+
+## Contributing
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) for build commands, code boundaries, and pull request expectations. Bug reports and feature requests use the issue forms in `.github/ISSUE_TEMPLATE`.
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md) for release history.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+## Acknowledgements
+
+Built with SwiftUI, AppKit, and Foundation's `AttributedString`. SF Symbols are provided by macOS. ReadMarkd is not affiliated with Apple.

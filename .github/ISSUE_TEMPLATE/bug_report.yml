@@ -1,0 +1,56 @@
+name: Bug report
+description: Report a crash, rendering problem, or other unexpected behavior.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a problem. Please include a minimal example so the issue can be reproduced.
+  - type: input
+    id: macos-version
+    attributes:
+      label: macOS version
+      placeholder: "e.g. macOS 15.6"
+    validations:
+      required: true
+  - type: input
+    id: readmarkd-version
+    attributes:
+      label: ReadMarkd version
+      description: "The release tag, or the version shown in ReadMarkd > About ReadMarkd."
+      placeholder: "e.g. 1.1.0"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Scroll to ...
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and actual behavior
+      description: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: markdown
+    attributes:
+      label: Sample Markdown
+      description: A minimal snippet that shows the problem, if it is rendering-related.
+      render: markdown
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing issues and did not find a duplicate.
+          required: true
+        - label: This is not a security issue. (Security reports go through the Security tab.)
+          required: true
