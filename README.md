@@ -21,6 +21,8 @@ ReadMarkd is a personal project, maintained in spare time. Bug reports and focus
 
 Download `ReadMarkd.app.zip` from the [latest release](https://github.com/DannyHsuehX/markdownreader/releases/latest), unzip it, and move `ReadMarkd.app` to `/Applications`.
 
+Release builds are produced on GitHub's Apple Silicon macOS runner. On an Intel Mac, build from source instead.
+
 The app is ad-hoc signed, not notarized. On first launch, right-click the app and choose **Open**, or remove the quarantine flag:
 
 ```sh
@@ -66,7 +68,7 @@ Memory use tracks the size of the opened document, not a browser engine.
 ## Requirements
 
 - macOS 14 Sonoma or later
-- Apple Silicon or Intel Mac
+- Apple Silicon or Intel Mac; the prebuilt release is Apple Silicon, so Intel Macs should build from source
 - To build: Xcode 15+ or Command Line Tools with Swift 5.9+
 
 ## Build and test

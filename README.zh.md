@@ -21,6 +21,8 @@ ReadMarkd 是个人项目，业余时间维护。欢迎提交 bug 和范围明�
 
 从 [最新 Release](https://github.com/DannyHsuehX/markdownreader/releases/latest) 下载 `ReadMarkd.app.zip`，解压后把 `ReadMarkd.app` 拖到 `/Applications`。
 
+Release 构建在 GitHub 的 Apple Silicon macOS runner 上生成。Intel Mac 请从源码构建。
+
 应用使用 ad-hoc 签名，没有做公证。第一次打开需要右键点击应用并选择「打开」，或者执行：
 
 ```sh
@@ -66,7 +68,7 @@ open build/ReadMarkd.app
 ## 系统要求
 
 - macOS 14 Sonoma 及以上
-- Apple Silicon 或 Intel Mac
+- Apple Silicon 或 Intel Mac；预编译 Release 是 Apple Silicon 版本，Intel Mac 请从源码构建
 - 构建需要 Xcode 15+，或带 Swift 5.9+ 的 Command Line Tools
 
 ## 构建与测试
