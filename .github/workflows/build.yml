@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   macos:
@@ -43,3 +43,20 @@ jobs:
         with:
           name: ReadMarkd.app
           path: build/ReadMarkd.app
+
+      - name: Package the release build
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: ditto -c -k --keepParent build/ReadMarkd.app ReadMarkd.app.zip
+
+      - name: Publish the GitHub release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" ReadMarkd.app.zip --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" ReadMarkd.app.zip \
+              --title "ReadMarkd $GITHUB_REF_NAME" \
+              --generate-notes
+          fi
