@@ -4,6 +4,7 @@ import SwiftUI
 @main
 struct ReadMarkdApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
+    @StateObject private var workspace = WorkspaceStore()
 
     init() {
         if UserDefaults.standard.string(forKey: "AppleWindowTabbingMode") != "always" {
@@ -13,10 +14,17 @@ struct ReadMarkdApp: App {
     }
 
     var body: some Scene {
-        DocumentGroup(viewing: MarkdownDocument.self) { configuration in
-            ReaderView(document: configuration.document)
+        WindowGroup {
+            WorkspaceView()
+                .environmentObject(workspace)
+                .onOpenURL { url in
+                    workspace.open(url: url)
+                }
         }
-        .defaultSize(width: 980, height: 760)
+        .commands {
+            AppCommands(store: workspace)
+        }
+        .defaultSize(width: 1080, height: 760)
         .windowToolbarStyle(.unified)
     }
 }

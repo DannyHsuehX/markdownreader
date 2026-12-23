@@ -5,7 +5,7 @@ import Foundation
 /// Inline Markdown (emphasis, code spans, links) is parsed into
 /// `AttributedString` once when the document opens, so scrolling never
 /// re-parses text.
-public struct MarkdownBlock: Identifiable {
+public struct MarkdownBlock: Identifiable, Sendable {
     /// Stable identity shared with the outline for scroll-to-heading.
     public let id: Int
 
@@ -18,7 +18,7 @@ public struct MarkdownBlock: Identifiable {
     }
 
     /// The block kinds the reader can render.
-    public enum Content {
+    public enum Content: Sendable {
         case heading(level: Int, text: AttributedString)
         case paragraph(AttributedString)
         case code(language: String?, text: String)
@@ -52,7 +52,7 @@ public extension MarkdownBlock {
 }
 
 /// One heading entry in the outline sidebar.
-public struct Heading: Identifiable, Hashable {
+public struct Heading: Identifiable, Hashable, Sendable {
     /// Matches the `id` of the heading block so the reader can scroll to it.
     public let id: Int
 
@@ -70,7 +70,7 @@ public struct Heading: Identifiable, Hashable {
 }
 
 /// The result of parsing one Markdown source.
-public struct ParsedDocument {
+public struct ParsedDocument: Sendable {
     public let blocks: [MarkdownBlock]
     public let headings: [Heading]
 
